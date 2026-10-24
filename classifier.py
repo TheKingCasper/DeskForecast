@@ -62,7 +62,7 @@ def prediction_model(userinput):
     
     
     #all output
-    return prediction[0], float(confidence)
+    return prediction[0], round(float(confidence), 2)
 
 
     # ignore the below for now as the model is not ready for confidence scores yet
