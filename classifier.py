@@ -38,7 +38,7 @@ def prediction_model(userinput):
     #################################################
 
     #this is the AI model, do not change this as this is what has been learned by the model
-    model = joblib.load("ticket_classifier.joblib") 
+    model = joblib.load(Path(__file__).with_name("ticket_classifier.joblib"))
     
     ##################################################
     
