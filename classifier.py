@@ -62,9 +62,7 @@ def prediction_model(userinput):
     
     
     #all output
-    print(f"\nTicket Issue:  {userinput}")
-    print(f"Category: {prediction}")
-    print(f"Confidence: {confidence *100:.2f}%")
+    return prediction[0], float(confidence)
 
 
     # ignore the below for now as the model is not ready for confidence scores yet
