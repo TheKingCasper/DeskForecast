@@ -1,0 +1,6 @@
+flask>=3.0
+joblib
+# The scikit-learn version should match the one used to train
+# ticket_classifier.joblib. Ask Alyson for her version and pin it, e.g.:
+# scikit-learn==1.5.2
+scikit-learn

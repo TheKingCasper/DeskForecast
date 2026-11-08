@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Submit a ticket - DeskForecast{% endblock %}
+{% block content %}
+<h1>Submit a help desk ticket</h1>
+
+{% if errors %}
+<div class="errors">
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('submit_form') }}">
+  <label for="requester">Your name or email</label>
+  <input id="requester" name="requester" value="{{ form.requester or '' }}" required>
+
+  <label for="title">Short title</label>
+  <input id="title" name="title" maxlength="200" value="{{ form.title or '' }}" required>
+
+  <label for="description">Describe the problem</label>
+  <textarea id="description" name="description" rows="6" maxlength="5000" required>{{ form.description or '' }}</textarea>
+
+  <button type="submit">Submit ticket</button>
+</form>
+{% endblock %}
