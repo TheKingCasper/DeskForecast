@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Tickets - DeskForecast{% endblock %}
 {% block content %}
-<h1>Tickets</h1>
+<h1>{{ 'Ticket queue' if is_staff else 'My tickets' }}</h1>
 
 <form method="get" action="{{ url_for('tickets_page') }}">
   <label for="status">Filter by status</label>
@@ -16,13 +16,14 @@
 {% if tickets %}
 <table>
   <thead>
-    <tr><th>#</th><th>Title</th><th>Category</th><th>Confidence</th><th>Status</th><th>Assigned to</th></tr>
+    <tr><th>#</th><th>Title</th>{% if is_staff %}<th>Requester</th>{% endif %}<th>Category</th><th>Confidence</th><th>Status</th><th>Assigned to</th></tr>
   </thead>
   <tbody>
     {% for t in tickets %}
     <tr>
       <td>{{ t.id }}</td>
       <td><a href="{{ url_for('ticket_page', ticket_id=t.id) }}">{{ t.title }}</a></td>
+      {% if is_staff %}<td>{{ t.requester }}</td>{% endif %}
       <td>{{ t.category or '—' }}</td>
       <td>{{ '%.2f'|format(t.confidence) if t.confidence is not none else '—' }}</td>
       <td><span class="badge {{ t.status }}">{{ t.status }}</span></td>

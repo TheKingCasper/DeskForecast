@@ -17,6 +17,7 @@
   <tr><th>Confidence</th><td>{{ '%.2f'|format(ticket.confidence) if ticket.confidence is not none else '—' }}</td></tr>
   <tr><th>Assigned to</th><td>{{ ticket.assigned_to or '—' }}</td></tr>
   <tr><th>Submitted</th><td>{{ ticket.created_at }}</td></tr>
+  {% if is_staff and ticket.updated_by %}<tr><th>Last updated by</th><td>{{ ticket.updated_by }} at {{ ticket.updated_at }}</td></tr>{% endif %}
   <tr><th>Description</th><td style="white-space: pre-wrap">{{ ticket.description }}</td></tr>
 </table>
 {% endblock %}
