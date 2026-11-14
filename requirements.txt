@@ -1,6 +1,7 @@
-flask>=3.0
+flask>=3.0,<4
 joblib
-# The scikit-learn version should match the one used to train
-# ticket_classifier.joblib. Ask Alyson for her version and pin it, e.g.:
-# scikit-learn==1.5.2
-scikit-learn
+# Must match the version used to train ticket_classifier.joblib
+# (1.3.2, confirmed in PR #1 review). A different version can warn or fail.
+scikit-learn==1.3.2
+# scikit-learn 1.3.2 was built against NumPy 1.x and breaks with NumPy 2.
+numpy<2
