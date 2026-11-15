@@ -2,6 +2,14 @@ import joblib
 from pathlib import Path
 import string
 
+#################################################
+
+#this is the AI model, do not change this as this is what has been learned by the model
+model = joblib.load(Path(__file__).with_name("ticket_classifier.joblib"))
+
+##################################################
+    
+
 
 
 
@@ -42,15 +50,6 @@ def check_description(description):
 
 
 def prediction_model(userinput):
-    
-    #################################################
-
-    #this is the AI model, do not change this as this is what has been learned by the model
-    model = joblib.load(Path(__file__).with_name("ticket_classifier.joblib"))
-    
-    ##################################################
-    
-
 
     #to make sure the user added enough details
     status = check_description(userinput)
@@ -82,4 +81,7 @@ def prediction_model(userinput):
 
 #USE THIS TO test user input
 #replace the words with whatever input from flask or sql etc...
-prediction_model("I cant log into my account")
+#prediction_model("I cant log into my account")
+
+if __name__ == "__main__":
+    print(prediction_model("I cant log into my account"))
