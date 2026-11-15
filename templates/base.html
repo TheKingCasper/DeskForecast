@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}DeskForecast{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    nav .spacer { flex: 1; }
+    nav form { margin: 0; }
+    nav button { margin: 0; padding: .25rem .75rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea, select { width: 100%; padding: .5rem; font: inherit; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .5rem 1.25rem; font: inherit; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
+    .errors { background: #fde8e8; border: 1px solid #e0a0a0; padding: .75rem 1rem; }
+    .muted { color: #666; }
+    .badge { padding: .1rem .5rem; border-radius: .75rem; font-size: .85rem; background: #eee; }
+    .needs_info { background: #fff3cd; }
+    .needs_review { background: #fde2c8; }
+    .open { background: #d8f0dd; }
+    .assigned { background: #d6e6fb; }
+    .closed { background: #e2e2e2; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>DeskForecast</strong>
+    {% if user %}
+      <a href="{{ url_for('index') }}">Submit a ticket</a>
+      <a href="{{ url_for('tickets_page') }}">{{ 'Ticket queue' if is_staff else 'My tickets' }}</a>
+      <span class="spacer"></span>
+      <span class="muted">{{ user.name }} ({{ user.role }})</span>
+      <form method="post" action="{{ url_for('logout') }}"><button type="submit">Log out</button></form>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Create account</a>
+    {% endif %}
+  </nav>
+  <hr>
+  {% block content %}<p>{{ message }}</p>{% endblock %}
+</body>
+</html>
