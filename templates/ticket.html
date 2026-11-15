@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }} - DeskForecast{% endblock %}
+{% block content %}
+<h1>Ticket #{{ ticket.id }}: {{ ticket.title }}</h1>
+
+<p><span class="badge {{ ticket.status }}">{{ ticket.status }}</span></p>
+
+{% if ticket.status == 'needs_info' %}
+<div class="errors">Please add more details to this ticket so it can be routed.</div>
+{% elif ticket.status == 'needs_review' %}
+<p>The classifier wasn't confident enough (below {{ '%.2f'|format(threshold) }}), so a technician will route this ticket by hand.</p>
+{% endif %}
+
+<table>
+  <tr><th>Requester</th><td>{{ ticket.requester }}</td></tr>
+  <tr><th>Category</th><td>{{ ticket.category or '—' }}</td></tr>
+  <tr><th>Confidence</th><td>{{ '%.2f'|format(ticket.confidence) if ticket.confidence is not none else '—' }}</td></tr>
+  <tr><th>Assigned to</th><td>{{ ticket.assigned_to or '—' }}</td></tr>
+  <tr><th>Submitted</th><td>{{ ticket.created_at }}</td></tr>
+  {% if is_staff and ticket.updated_by %}<tr><th>Last updated by</th><td>{{ ticket.updated_by }} at {{ ticket.updated_at }}</td></tr>{% endif %}
+  <tr><th>Description</th><td style="white-space: pre-wrap">{{ ticket.description }}</td></tr>
+</table>
+{% endblock %}
