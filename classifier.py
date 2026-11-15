@@ -1,17 +1,33 @@
 import joblib
 from pathlib import Path
+import string
+
+#################################################
+
+#this is the AI model, do not change this as this is what has been learned by the model
+model = joblib.load(Path(__file__).with_name("ticket_classifier.joblib"))
+
+##################################################
+    
 
 
 
 
 #can be used if you want to implement not enough information
 
+def normalize_text(text):
+    return " ".join(
+        text.lower().translate(
+            str.maketrans("", "", string.punctuation)
+        ).split()
+    )
+
 def load_vague_phrases():
         file_path = Path(__file__).with_name("vague_phrases.txt")
         #read from the file oh vague phrases
         with open(file_path, "r", encoding="utf-8") as file:
             return {
-                line.strip().lower()
+                normalize_text(line)
                 for line in file
                 if line.strip()
             }
@@ -21,7 +37,7 @@ vague_phrases = load_vague_phrases()
 
 #checks the user input for vague phrases
 def check_description(description):
-    description = description.strip().lower()
+    description = normalize_text(description)
 
 
     if not description:
@@ -34,15 +50,6 @@ def check_description(description):
 
 
 def prediction_model(userinput):
-    
-    #################################################
-
-    #this is the AI model, do not change this as this is what has been learned by the model
-    model = joblib.load(Path(__file__).with_name("ticket_classifier.joblib"))
-    
-    ##################################################
-    
-
 
     #to make sure the user added enough details
     status = check_description(userinput)
@@ -74,4 +81,7 @@ def prediction_model(userinput):
 
 #USE THIS TO test user input
 #replace the words with whatever input from flask or sql etc...
-prediction_model("I cant log into my account")
+#prediction_model("I cant log into my account")
+
+if __name__ == "__main__":
+    print(prediction_model("I cant log into my account"))
