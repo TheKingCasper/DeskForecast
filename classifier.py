@@ -62,21 +62,15 @@ def prediction_model(userinput):
     #This is your prediction, output will be the category! dont change
     prediction = model.predict([userinput])
 
-    #This is the confidence score if we want to display it! dont change
-    confidence = model.predict_proba([userinput])[0].max()
-    
-    ############################
-    
-    
-    #all output
-    return prediction[0], round(float(confidence), 2)
 
 
-    # ignore the below for now as the model is not ready for confidence scores yet
-    # if confidence >= .70:
-    #     print(">>Ticket Assigned a Category")
-    # else:
-    #     print(">>Technician Review Required")
+    #This is the relative confidence score! dont change
+    probabilities = model.predict_proba([userinput])[0]
+    top2_scores = sorted(probabilities, reverse=True)[:2]
+    relative_confidence = top2_scores[0] / sum(top2_scores)
+
+    return prediction[0], round(float(relative_confidence), 2)
+
         
 
 #USE THIS TO test user input
