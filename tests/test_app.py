@@ -281,6 +281,142 @@ def test_update_missing_ticket_returns_404(client, users):
 
 
 # ---------------------------------------------------------------------------
+# Assignment form on the ticket page (HTML version of the PATCH rules)
+# ---------------------------------------------------------------------------
+def assign_via_form(client, ticket_id, email):
+    return client.post(f"/tickets/{ticket_id}/assign",
+                       data={"assigned_to": email})
+
+
+def get_ticket_json(client, ticket_id, user):
+    return client.get(f"/api/tickets/{ticket_id}",
+                      headers=auth(user)).get_json()
+
+
+def test_manager_sees_dropdown_with_staff_only(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    html = client.get(f"/tickets/{ticket_id}").get_data(as_text=True)
+    assert "Assign ticket" in html
+    for staff in ("tech@school.edu", "tech2@school.edu", "mgr@school.edu"):
+        assert f'value="{staff}"' in html
+    for requester in ("alice@school.edu", "bob@school.edu"):
+        assert f'value="{requester}"' not in html
+
+
+def test_technician_dropdown_lists_only_themselves(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["tech"])
+    html = client.get(f"/tickets/{ticket_id}").get_data(as_text=True)
+    assert 'value="tech@school.edu"' in html
+    assert 'value="tech2@school.edu"' not in html
+
+
+def test_requester_sees_no_assignment_form(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["alice"])
+    html = client.get(f"/tickets/{ticket_id}").get_data(as_text=True)
+    assert "Assign ticket" not in html
+
+
+def test_manager_assigns_via_form(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    r = assign_via_form(client, ticket_id, "tech2@school.edu")
+    assert r.status_code == 302
+    body = get_ticket_json(client, ticket_id, users["mgr"])
+    assert body["assigned_to"] == "tech2@school.edu"
+    assert body["status"] == "assigned"
+    assert body["updated_by"] == "mgr@school.edu"  # audit trail
+
+
+def test_manager_can_route_manual_review_ticket(client, users, monkeypatch):
+    """The point of the feature: a person routes what the AI couldn't."""
+    monkeypatch.setattr(app_module, "prediction_model",
+                        fake_model(("Network", 0.40)))
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    assign_via_form(client, ticket_id, "tech@school.edu")
+    body = get_ticket_json(client, ticket_id, users["mgr"])
+    assert body["status"] == "assigned"
+    assert body["assigned_to"] == "tech@school.edu"
+
+
+def test_technician_assigns_self_via_form(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["tech"])
+    assert assign_via_form(client, ticket_id,
+                           "tech@school.edu").status_code == 302
+    body = get_ticket_json(client, ticket_id, users["tech"])
+    assert body["assigned_to"] == "tech@school.edu"
+
+
+def test_technician_cannot_assign_others_via_form(client, users):
+    """Server enforces the rule even if someone edits the dropdown HTML."""
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["tech"])
+    r = assign_via_form(client, ticket_id, "tech2@school.edu")
+    assert r.status_code == 403
+    assert "technicians can only assign tickets to themselves" in \
+        r.get_data(as_text=True)
+    assert get_ticket_json(client, ticket_id,
+                           users["mgr"])["assigned_to"] is None
+
+
+def test_requester_cannot_post_assignment(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["alice"])
+    r = assign_via_form(client, ticket_id, "tech@school.edu")
+    assert r.status_code == 403
+    assert get_ticket_json(client, ticket_id,
+                           users["mgr"])["assigned_to"] is None
+
+
+def test_anonymous_assignment_redirects_to_login(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    r = assign_via_form(client, ticket_id, "tech@school.edu")
+    assert r.status_code == 302
+    assert "/login" in r.headers["Location"]
+
+
+def test_form_cannot_assign_to_requester(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    r = assign_via_form(client, ticket_id, "bob@school.edu")
+    assert r.status_code == 400
+    assert "must be the email of a technician" in r.get_data(as_text=True)
+
+
+def test_manager_unassigns_via_form(client, users):
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    assign_via_form(client, ticket_id, "tech@school.edu")
+    assert assign_via_form(client, ticket_id, "").status_code == 302
+    assert get_ticket_json(client, ticket_id,
+                           users["mgr"])["assigned_to"] is None
+
+
+def test_technician_saving_unchanged_form_is_harmless(client, users):
+    """A tech viewing another tech's ticket can press Save without error."""
+    ticket_id = new_ticket(client, users["alice"]).get_json()["id"]
+    login(client, users["mgr"])
+    assign_via_form(client, ticket_id, "tech2@school.edu")
+    client.post("/logout")
+    login(client, users["tech"])
+    html = client.get(f"/tickets/{ticket_id}").get_data(as_text=True)
+    assert "tech2@school.edu (current)" in html
+    assert assign_via_form(client, ticket_id,
+                           "tech2@school.edu").status_code == 302
+    assert get_ticket_json(client, ticket_id,
+                           users["mgr"])["assigned_to"] == "tech2@school.edu"
+
+
+def test_assign_missing_ticket_returns_404(client, users):
+    login(client, users["mgr"])
+    assert assign_via_form(client, 999, "tech@school.edu").status_code == 404
+
+
+# ---------------------------------------------------------------------------
 # Routing logic (Classification -> Routing interface)
 # ---------------------------------------------------------------------------
 def test_high_confidence_ticket_is_open(client, users, monkeypatch):

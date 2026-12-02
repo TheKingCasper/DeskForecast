@@ -223,6 +223,23 @@ def is_staff(user):
     return user is not None and user["role"] in STAFF_ROLES
 
 
+def assignable_staff(actor):
+    """
+    Staff members `actor` may assign a ticket to (drives the assignment
+    dropdown). Managers may pick any technician or manager; technicians may
+    pick only themselves; everyone else gets an empty list. update_ticket()
+    enforces the same rules on the server.
+    """
+    if not is_staff(actor):
+        return []
+    if actor["role"] == ROLE_TECHNICIAN:
+        return [public_user(actor)]
+    rows = get_db().execute(
+        "SELECT * FROM users WHERE role IN (?, ?) ORDER BY name",
+        (ROLE_TECHNICIAN, ROLE_MANAGER)).fetchall()
+    return [public_user(row_to_dict(r)) for r in rows]
+
+
 def can_view_ticket(user, ticket):
     """Staff see every ticket; requesters see only tickets they submitted."""
     return is_staff(user) or ticket["requester_id"] == user["id"]
@@ -523,8 +540,42 @@ def ticket_page(ticket_id):
     # 404 (not 403) so requesters can't probe which ticket IDs exist.
     if ticket is None or not can_view_ticket(current_user(), ticket):
         abort(404)
+    return render_ticket_page(ticket)
+
+
+def render_ticket_page(ticket, errors=None, status_code=200):
+    """Ticket detail page, including the assignment form for staff."""
     return render_template("ticket.html", ticket=ticket,
-                           threshold=CONFIDENCE_THRESHOLD)
+                           threshold=CONFIDENCE_THRESHOLD,
+                           assignees=assignable_staff(current_user()),
+                           errors=errors or []), status_code
+
+
+@app.route("/tickets/<int:ticket_id>/assign", methods=["POST"])
+@login_required
+def assign_ticket_form(ticket_id):
+    """
+    Assignment form on the ticket page (technicians and managers only).
+    An empty selection unassigns the ticket. All permission rules live in
+    update_ticket(), the same function the PATCH API uses.
+    """
+    user = current_user()
+    if not is_staff(user):
+        abort(403)
+    assignee = request.form.get("assigned_to", "").strip().lower() or None
+    ticket = get_ticket(ticket_id)
+    if ticket is None:
+        abort(404)
+    if assignee == ticket["assigned_to"]:
+        # Saved without changing the selection: nothing to do.
+        return redirect(url_for("ticket_page", ticket_id=ticket_id))
+    ticket, errors, code = update_ticket(
+        ticket_id, {"assigned_to": assignee}, user)
+    if code == 404:
+        abort(404)
+    if errors:
+        return render_ticket_page(get_ticket(ticket_id), errors, code)
+    return redirect(url_for("ticket_page", ticket_id=ticket_id))
 
 
 # ---------------------------------------------------------------------------
