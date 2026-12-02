@@ -8,7 +8,7 @@ ticket's category and confidence; confident tickets go to the technician
 queue, uncertain ones go to a manual review queue, and vague ones are flagged
 for more detail.
 
-**Team:** Megan Larimer (Lead Architect) · Jason Godfroy (Interface Designer) ·
+**Team:** Megan Larimer (Lead Architect) · Jason (Interface Designer) ·
 Alyson King (Integration Lead)
 
 ---
@@ -62,8 +62,8 @@ without retraining the model.
 | Role | Sees | Can do |
 |---|---|---|
 | Requester | Only their own tickets ("My tickets") | Submit tickets |
-| Technician | All tickets ("Ticket queue") | Update status/category, assign tickets to themselves (API) |
-| Manager | All tickets | Everything a technician can, plus assign to any technician |
+| Technician | All tickets ("Ticket queue") | Update status/category (API); assign tickets to themselves (ticket page or API) |
+| Manager | All tickets | Everything a technician can, plus assign to any technician or manager from the ticket page's **Assign ticket** dropdown |
 
 ### Optional settings (environment variables)
 

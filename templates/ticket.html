@@ -20,4 +20,27 @@
   {% if is_staff and ticket.updated_by %}<tr><th>Last updated by</th><td>{{ ticket.updated_by }} at {{ ticket.updated_at }}</td></tr>{% endif %}
   <tr><th>Description</th><td style="white-space: pre-wrap">{{ ticket.description }}</td></tr>
 </table>
+
+{% if assignees %}
+<h2>Assign ticket</h2>
+{% if errors %}
+<div class="errors">
+  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<form method="post" action="{{ url_for('assign_ticket_form', ticket_id=ticket.id) }}">
+  <label for="assigned_to">Assign to</label>
+  <select id="assigned_to" name="assigned_to">
+    <option value="" {% if not ticket.assigned_to %}selected{% endif %}>Unassigned</option>
+    {% if ticket.assigned_to and ticket.assigned_to not in assignees|map(attribute='email') %}
+    <option value="{{ ticket.assigned_to }}" selected>{{ ticket.assigned_to }} (current)</option>
+    {% endif %}
+    {% for a in assignees %}
+    <option value="{{ a.email }}" {% if a.email == ticket.assigned_to %}selected{% endif %}>{{ a.name }} ({{ a.role }})</option>
+    {% endfor %}
+  </select>
+  {% if user.role == 'technician' %}<p class="muted">Technicians can assign tickets only to themselves. Ask a manager to assign to someone else.</p>{% endif %}
+  <button type="submit">Save assignment</button>
+</form>
+{% endif %}
 {% endblock %}

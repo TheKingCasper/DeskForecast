@@ -1,12 +1,17 @@
 # DeskForecast — API Specification & Component Interfaces
 
-**Version:** 0.2 (Alpha, revised after PR #1 review)
+**Version:** 0.3 (Alpha, assignment form added)
 **Owner:** Jason (Interface Designer)
 **Stack:** Flask (web/API) · scikit-learn 1.3.2 (classifier) · SQLite (storage)
 
 This document defines (1) the HTTP endpoints the application exposes, (2) who
 may call each one, and (3) the Python interfaces between the internal modules,
 so each team member can build their part independently.
+
+### Changes in 0.3
+- Added an assignment dropdown to the ticket page (`POST /tickets/<id>/assign`)
+  so staff can assign tickets from the browser, including tickets in the
+  `needs_review` manual queue. Same permission rules as `PATCH /api/tickets/<id>`.
 
 ### Changes in 0.2
 - Added user accounts, login, and role-based access control (PR #1 review:
@@ -216,7 +221,8 @@ Rules:
 | `/` | GET | signed in | `submit.html` | Ticket submission form |
 | `/submit` | POST | signed in | — | Handles form; redirects to the new ticket |
 | `/tickets` | GET | signed in | `tickets.html` | "My tickets" (requester) or "Ticket queue" (staff) |
-| `/tickets/<id>` | GET | owner or staff | `ticket.html` | Ticket detail |
+| `/tickets/<id>` | GET | owner or staff | `ticket.html` | Ticket detail; staff also see the assignment dropdown |
+| `/tickets/<id>/assign` | POST | technician, manager | — | Form field `assigned_to` (staff email, or empty to unassign). Calls `update_ticket()`, so the PATCH rules apply. Redirects to the ticket on success; re-renders it with errors (400/403) otherwise |
 
 Anonymous visitors to a signed-in page are redirected to `/login`.
 
@@ -241,6 +247,7 @@ authenticate(email: str, password: str) -> dict | None
 current_user() -> dict | None          # from session cookie or HTTP Basic
 is_staff(user: dict | None) -> bool
 can_view_ticket(user: dict, ticket: dict) -> bool
+assignable_staff(actor: dict) -> list[dict]   # dropdown choices: managers get all staff, technicians only themselves
 ```
 
 ### Intake / Routing — `app.py` (Jason)
