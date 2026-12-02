@@ -8,7 +8,7 @@ ticket's category and confidence; confident tickets go to the technician
 queue, uncertain ones go to a manual review queue, and vague ones are flagged
 for more detail.
 
-**Team:** Megan Larimer (Lead Architect) · Jason (Interface Designer) ·
+**Team:** Megan Larimer (Lead Architect) · Jason Godfroy (Interface Designer) ·
 Alyson King (Integration Lead)
 
 ---
