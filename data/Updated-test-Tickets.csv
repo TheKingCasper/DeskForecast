@@ -1,1 +1,46 @@
-
+description,expected
+The desktop power button has popped out of the case. I can see the broken plastic clip and need a replacement switch.,Hardware
+The monitor has a wide black band across its built-in self-test screen. Please replace the monitor.,Hardware
+"The laptop keyboard has three broken key switches. An external keyboard works, but I need the built-in keyboard replaced.",Hardware
+The desktop shuts down and makes a grinding noise from the cooling fan. The fan blades are scraping the housing and need replacement.,Hardware
+The laptop battery drops from fully charged to zero as soon as I unplug the charger. Please check the battery and replace it if needed.,Hardware
+My employee account is locked after several incorrect password attempts. Please unlock the account so I can sign in.,Account Management
+Please disable the network user account for the student worker who finished her last shift yesterday.,Account Management
+I forgot the password for my staff account and cannot sign in. Please reset my account password.,Account Management
+I moved to the payroll team. Please add my user account to the Payroll Readers security group.,Account Management
+Please update the surname and display name on my employee account after my legal name change.,Account Management
+Please install the desktop version of QGIS on the geography classroom computer before the next lab.,Software
+"Adobe Acrobat closes every time I select Combine Files. The same PDFs open normally, and the crash only occurs in Acrobat.",Software
+The SPSS installer stops halfway through setup and reports that the installation package is missing a component.,Software
+My paid Visio desktop app opens in read-only mode and says the product is unlicensed. Please activate the installed copy.,Software
+"After the latest update, the iPhone attendance app crashes immediately when I tap Submit Attendance.",Software
+The SharePoint document library has reached its storage limit. Please increase the site storage quota so we can save new files.,SharePoint
+I accidentally deleted the orientation checklist from a SharePoint library. Please restore the document from the site recycle bin.,SharePoint
+"I uploaded a revised handbook to SharePoint, but the document is stuck checked out. Please help me check it back in.",SharePoint
+The SharePoint homepage still shows last year’s holiday calendar. Please update the page to display the current calendar.,SharePoint
+"A large video fails when I upload it directly to a SharePoint document library, but I can add the same file through the synced library.",SharePoint
+The HP printer displays Replace Black Toner and will not print. Please replace the empty black toner cartridge.,Printer
+Our label printer feeds two blank labels before every printed label. Please check the label sensor and calibrate the printer.,Printer
+The office printer produces a blank back side whenever I select double-sided printing. Single-sided pages come out correctly.,Printer
+Paper exits the laser printer with toner that rubs off by hand. The printer’s own test page has the same problem.,Printer
+Every job sent to the library printer stays in its print queue. The printer is powered on and can print a test page from its control panel.,Printer
+The Ethernet jack in classroom 112 has no link light on two different laptops. Both laptops connect normally at the jack across the hall.,Networks
+All devices on the guest Wi-Fi are getting self-assigned IP addresses. Please check whether the guest network DHCP server is issuing leases.,Networks
+"Our branch office loses VPN connectivity several times an hour. The internet connection stays up, but the VPN tunnel disconnects.",Networks
+The access point in the west hallway has stopped broadcasting the campus Wi-Fi network. The same network is visible in the east hallway.,Networks
+The lab network switch reports that port 18 is down. Moving the same Ethernet cable to port 19 restores connectivity.,Networks
+My security dashboard reports repeated sign-in attempts from a country I have never visited. Please investigate possible account compromise.,Cyber Security
+The antivirus console flagged a workstation for ransomware activity after several local files were renamed and encrypted. Please investigate the alert.,Cyber Security
+I found a USB stick in the staff parking lot and have not plugged it in. Please tell me how to turn it in for security review.,Cyber Security
+I accidentally shared a spreadsheet containing student records with an external address. Please review this possible data exposure.,Cyber Security
+My browser suddenly showed a remote-support scam telling me to call a number and grant computer access. I closed it without following the instructions and want to report it.,Cyber Security
+Could you tell me the help desk walk-in hours and where the service counter is located?,Customer Service
+Please reschedule the technician visit for ticket 2841. I will be out of the office during the current appointment.,Customer Service
+Where can I send a compliment about the technician who helped during yesterday’s equipment checkout?,Customer Service
+Please send me a copy of the resolution notes for my closed help desk request so I can share them with my supervisor.,Customer Service
+Please reopen my closed help desk request. It was closed before I could confirm the resolution.,Customer Service
+"Outlook receives new messages, but every message I send to an external recipient comes back with a delivery failure notice.",Email
+New mail from vendors is going straight to the Junk Email folder in our purchasing mailbox. Please help restore normal delivery.,Email
+The automatic out-of-office reply from my work mailbox is still going out after I turned it off in Outlook.,Email
+"Our shared mailbox receives messages in Outlook, but replies are being saved only in the sender’s personal Sent Items folder. Please save a copy in the shared mailbox too.",Email
+The attachment on an incoming email is missing for everyone who received it. Please check whether our mail gateway stripped it.,Email
