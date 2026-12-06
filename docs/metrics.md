@@ -158,9 +158,9 @@ No failed requests.
 
 \- Limitation: the load generator and the app ran on the same computer and
 
-&#x20; used Flask's development server, so these figures understate the capacity
+&#x20; used Flask's development server, so these figures describe the local test setup,
 
-&#x20; of a production deployment.
+&#x20; where the load generator and Flask development server ran on the same machine.
 
 
 
