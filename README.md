@@ -13,6 +13,27 @@ Alyson King (Integration Lead)
 
 ---
 
+## Documentation
+
+- [Installation and local setup](#installation)
+- [API specification](docs/api-spec.md)
+- [User manual](docs/user-manual.md) — Instructions for requesters, technicians, and managers
+- [Deployment guide](docs/deployment.md) — PythonAnywhere setup, verification, and GitHub Actions CI evidence
+- [Testing and code quality metrics](docs/metrics.md) — Test results, coverage, linting, code review, and load testing
+
+**Hosted demo:** [DeskForecast on PythonAnywhere](https://deskforecastumgc.pythonanywhere.com/)
+## Documentation
+
+- [Installation and local setup](#installation)
+- [API specification](docs/api-spec.md)
+- [User manual](docs/user-manual.md) — Instructions for requesters, technicians, and managers
+- [Deployment guide](docs/deployment.md) — PythonAnywhere setup, verification, and GitHub Actions CI evidence
+- [Testing and code quality metrics](docs/metrics.md) — Test results, coverage, linting, code review, and load testing
+
+**Hosted demo:** [DeskForecast on PythonAnywhere](https://deskforecastumgc.pythonanywhere.com/)
+
+---
+
 ## Requirements
 
 - Python **3.11 or 3.12** (scikit-learn 1.3.2 has no builds for 3.13+)
