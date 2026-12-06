@@ -50,7 +50,7 @@ No failed requests.
 
 \## Findings
 
-\- All 1,500 requests succeeded, including 500 ticket submissions from
+\- All 1,820 requests succeeded, including 500 ticket submissions from
 
 &#x20; 50 simultaneous users. SQLite's write-locking limit (identified as a
 
@@ -170,5 +170,7 @@ No failed requests.
 
 \- Coverage: 94% overall (app.py 94%, classifier.py 93%; 395 statements, 25 not covered)
 
+- **Lint:** [flake8 passed in GitHub Actions](https://github.com/TheKingCasper/DeskForecast/pull/1).
+- **Code review:** [Reviewed pull request for the ticket assignment dropdown](https://github.com/TheKingCasper/DeskForecast/pull/5).
 
 
