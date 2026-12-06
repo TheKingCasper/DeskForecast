@@ -8,7 +8,17 @@
 
 ## Install and run locally
 
-For Windows installation instructions, see the [README](../README.md#installation).
+### Windows (Command Prompt)
+
+Open Command Prompt in the DeskForecast project folder. Create and activate a Python 3.12 virtual environment, then install the project dependencies.
+
+```bat
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+### macOS / Linux
 
 On Linux or macOS, open a terminal in the DeskForecast project folder. Create and activate a virtual environment, then install the project dependencies.
 
@@ -19,6 +29,8 @@ python -m pip install -r requirements.txt
 ```
 
 The repository pins scikit-learn to the version used to train the bundled classifier. Installing from `requirements.txt` keeps the runtime aligned with the saved model.
+
+### Create staff accounts and start the app
 
 Create a technician account and a manager account for the initial setup. Run the following command once per account and enter the email, name, role, and password when prompted.
 
